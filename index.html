@@ -85,6 +85,11 @@
   .lede{color:var(--muted);font-size:15px;margin:0 0 24px}
 
   .q{margin-bottom:22px}
+  .divider{
+  height:1px;
+  background:var(--line);
+  margin:8px 0 26px;
+}
   .qlabel{display:block;font-size:14px;font-weight:600;margin-bottom:10px}
   .qhint{font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
 
@@ -235,100 +240,106 @@
 
   <main class="card">
     <div id="form">
-      <p class="eyebrow">Degustación</p>
-      <h1><span class="quote">“</span>¿Qué te pareció?<span class="quote">”</span></h1>
-      <p class="lede" style="color:#000">Toma un minuto, tu opinión nos ayuda a mejorar.</p>
+  <p class="eyebrow">Degustación</p>
+  <h1><span class="quote">“</span>¿Qué te pareció?<span class="quote">”</span></h1>
+  <p class="lede" style="color:#000">Toma un minuto, tu opinión nos ayuda a mejorar.</p>
 
-      <!-- 1. Género -->
-      <div class="q">
-        <label class="qlabel">Género</label>
-        <div class="pills" data-group="genero">
-          <button type="button" class="pill" data-value="Hombre">Hombre</button>
-          <button type="button" class="pill" data-value="Mujer">Mujer</button>
-          <button type="button" class="pill" data-value="Prefiero no responder">Prefiero no responder</button>
-        </div>
-      </div>
-
-      <!-- 2. Edad -->
-      <div class="q">
-        <label class="qlabel">Rango de edad</label>
-        <div class="pills" data-group="edad">
-          <button type="button" class="pill" data-value="18-30">18–30</button>
-          <button type="button" class="pill" data-value="30-45">30–45</button>
-          <button type="button" class="pill" data-value="45-60">45–60</button>
-          <button type="button" class="pill" data-value="60+">60 y más</button>
-        </div>
-      </div>
-
-      <!-- 3. Pizza -->
-      <div class="q">
-        <label class="qlabel" for="pizza">Pizza a probar</label>
-        <select id="pizza">
-          <option value="">Selecciona una…</option>
-          <option>Pizza Fugazzeta (cuadrada cebolla y mozzarella)</option>
-          <option>Pizza Pepperoni Grueso</option>
-          <option>Pizza Pepperoni Americano</option>
-          <option>Palita Mozzarella</option>
-          <option>Palita JamÓn Mozzarella</option>
-          <option>Pizza Mozzarella Gastronómica Grande</option>
-          <option>Pizza Mozzarella Gastronómica</option>
-          <option>Pizza Mozzarella Chica</option>
-        </select>
-      </div>
-
-      <!-- 4. Nota sabor -->
-      <div class="q">
-        <label class="qlabel">Sabor <span class="qhint">1 = muy malo · 7 = excelente</span></label>
-        <div class="rating" data-group="sabor">
-          <button type="button" class="dot" data-value="1">1</button>
-          <button type="button" class="dot" data-value="2">2</button>
-          <button type="button" class="dot" data-value="3">3</button>
-          <button type="button" class="dot" data-value="4">4</button>
-          <button type="button" class="dot" data-value="5">5</button>
-          <button type="button" class="dot" data-value="6">6</button>
-          <button type="button" class="dot" data-value="7">7</button>
-        </div>
-        <div class="scaleends"><span>Muy malo</span><span>Excelente</span></div>
-      </div>
-
-      <!-- 5. Nota formato -->
-      <div class="q">
-        <label class="qlabel">Formato <span class="qhint">1 = muy malo · 7 = excelente</span></label>
-        <div class="rating" data-group="formato">
-          <button type="button" class="dot" data-value="1">1</button>
-          <button type="button" class="dot" data-value="2">2</button>
-          <button type="button" class="dot" data-value="3">3</button>
-          <button type="button" class="dot" data-value="4">4</button>
-          <button type="button" class="dot" data-value="5">5</button>
-          <button type="button" class="dot" data-value="6">6</button>
-          <button type="button" class="dot" data-value="7">7</button>
-        </div>
-        <div class="scaleends"><span>Muy malo</span><span>Excelente</span></div>
-      </div>
-
-      <!-- 6. Ocasiones (multi) -->
-      <div class="q">
-        <label class="qlabel">¿En qué ocasión la consumirías? <span class="qhint">puedes marcar varias</span></label>
-        <div class="pills" data-group="ocasiones" data-multi="1">
-          <button type="button" class="pill" data-value="Almuerzo">Almuerzo</button>
-          <button type="button" class="pill" data-value="Cena">Cena</button>
-          <button type="button" class="pill" data-value="Snack">Snack</button>
-          <button type="button" class="pill" data-value="Fiesta">Fiesta</button>
-          <button type="button" class="pill" data-value="Otro">Otro</button>
-        </div>
-        <div class="otro-wrap" id="otroWrap">
-          <input type="text" id="otroTxt" maxlength="60" placeholder="¿Cuál?">
-        </div>
-      </div>
-      
-      <!-- 7. Precio -->
-<div class="q">
-  <label class="qlabel" for="precio">¿Cuál sería el costo a pagar por una unidad de pizza? <span class="qhint">en pesos</span></label>
-  <div style="position:relative">
-    <span style="position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;pointer-events:none">$</span>
-    <input type="text" id="precio" inputmode="numeric" maxlength="7" placeholder="Ej: 3500" style="padding-left:28px">
+  <!-- 1. Pizza -->
+  <div class="q">
+    <label class="qlabel" for="pizza">Pizza a probar</label>
+    <select id="pizza">
+      <option value="">Selecciona una…</option>
+      <option>Pizza Fugazzeta (cuadrada cebolla y mozzarella)</option>
+      <option>Pizza Pepperoni Grueso</option>
+      <option>Pizza Pepperoni Americano</option>
+      <option>Palita Mozzarella</option>
+      <option>Palita Jamón Mozzarella</option>
+      <option>Pizza Mozzarella Gastronómica Grande</option>
+      <option>Pizza Mozzarella Gastronómica</option>
+      <option>Pizza Mozzarella Chica</option>
+    </select>
   </div>
-</div>
+
+  <!-- 2. Nota sabor -->
+  <div class="q">
+    <label class="qlabel">Sabor <span class="qhint">1 = muy malo · 7 = excelente</span></label>
+    <div class="rating" data-group="sabor">
+      <button type="button" class="dot" data-value="1">1</button>
+      <button type="button" class="dot" data-value="2">2</button>
+      <button type="button" class="dot" data-value="3">3</button>
+      <button type="button" class="dot" data-value="4">4</button>
+      <button type="button" class="dot" data-value="5">5</button>
+      <button type="button" class="dot" data-value="6">6</button>
+      <button type="button" class="dot" data-value="7">7</button>
+    </div>
+    <div class="scaleends"><span>Muy malo</span><span>Excelente</span></div>
+  </div>
+
+  <!-- 3. Nota formato -->
+  <div class="q">
+    <label class="qlabel">Formato <span class="qhint">1 = muy malo · 7 = excelente</span></label>
+    <div class="rating" data-group="formato">
+      <button type="button" class="dot" data-value="1">1</button>
+      <button type="button" class="dot" data-value="2">2</button>
+      <button type="button" class="dot" data-value="3">3</button>
+      <button type="button" class="dot" data-value="4">4</button>
+      <button type="button" class="dot" data-value="5">5</button>
+      <button type="button" class="dot" data-value="6">6</button>
+      <button type="button" class="dot" data-value="7">7</button>
+    </div>
+    <div class="scaleends"><span>Muy malo</span><span>Excelente</span></div>
+  </div>
+
+  <!-- 4. Ocasiones (multi) -->
+  <div class="q">
+    <label class="qlabel">¿En qué ocasión la consumirías? <span class="qhint">puedes marcar varias</span></label>
+    <div class="pills" data-group="ocasiones" data-multi="1">
+      <button type="button" class="pill" data-value="Almuerzo">Almuerzo</button>
+      <button type="button" class="pill" data-value="Cena">Cena</button>
+      <button type="button" class="pill" data-value="Snack">Snack</button>
+      <button type="button" class="pill" data-value="Fiesta">Fiesta</button>
+      <button type="button" class="pill" data-value="Otro">Otro</button>
+    </div>
+    <div class="otro-wrap" id="otroWrap">
+      <input type="text" id="otroTxt" maxlength="60" placeholder="¿Cuál?">
+    </div>
+  </div>
+
+  <!-- 5. Precio -->
+  <div class="q">
+    <label class="qlabel" for="precio">¿Cuál sería el costo a pagar por una unidad de pizza? <span class="qhint">en pesos</span></label>
+    <div style="position:relative">
+      <span style="position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;pointer-events:none">$</span>
+      <input type="text" id="precio" inputmode="numeric" maxlength="7" placeholder="Ej: 3500" style="padding-left:28px">
+    </div>
+  </div>
+
+  <!-- Separador -->
+  <div class="divider"></div>
+
+  <!-- 6. Género -->
+  <div class="q">
+    <label class="qlabel">Género</label>
+    <div class="pills" data-group="genero">
+      <button type="button" class="pill" data-value="Hombre">Hombre</button>
+      <button type="button" class="pill" data-value="Mujer">Mujer</button>
+      <button type="button" class="pill" data-value="Prefiero no responder">Prefiero no responder</button>
+    </div>
+  </div>
+
+  <!-- 7. Edad -->
+  <div class="q">
+    <label class="qlabel">Rango de edad</label>
+    <div class="pills" data-group="edad">
+      <button type="button" class="pill" data-value="Menor de 18">Menor de 18</button>
+      <button type="button" class="pill" data-value="18-25">18 a 25</button>
+      <button type="button" class="pill" data-value="26-35">26 a 35</button>
+      <button type="button" class="pill" data-value="36-45">36 a 45</button>
+      <button type="button" class="pill" data-value="46-55">46 a 55</button>
+      <button type="button" class="pill" data-value="56-65">56 a 65</button>
+      <button type="button" class="pill" data-value="Más de 65">Más de 65</button>
+    </div>
+  </div>
 
       <p class="err" id="err"></p>
 
