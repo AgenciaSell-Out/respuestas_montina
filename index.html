@@ -320,6 +320,15 @@
           <input type="text" id="otroTxt" maxlength="60" placeholder="¿Cuál?">
         </div>
       </div>
+      
+      <!-- 7. Precio -->
+<div class="q">
+  <label class="qlabel" for="precio">¿Cuál sería el costo a pagar por una unidad de pizza? <span class="qhint">en pesos</span></label>
+  <div style="position:relative">
+    <span style="position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:600;pointer-events:none">$</span>
+    <input type="text" id="precio" inputmode="numeric" maxlength="7" placeholder="Ej: 3500" style="padding-left:28px">
+  </div>
+</div>
 
       <p class="err" id="err"></p>
 
@@ -347,7 +356,7 @@
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbzcVQ-tUwJu-lLj6zoztQdcuaLApdkCMJDGDaldquBhKFARxqyXzAgnrZDnObK-wYWX/exec";
 
   // estado
-  var state = { genero:"", edad:"", pizza:"", sabor:"", formato:"", ocasiones:[], otro:"" };
+  var state = { genero:"", edad:"", pizza:"", sabor:"", formato:"", ocasiones:[], otro:"", precio:"" };
 
   // pills single/multi
   document.querySelectorAll('.pills, .rating').forEach(function(group){
@@ -377,6 +386,13 @@
   document.getElementById('pizza').addEventListener('change', function(e){ state.pizza = e.target.value; });
   document.getElementById('otroTxt').addEventListener('input', function(e){ state.otro = e.target.value.trim(); });
 
+  document.getElementById('precio').addEventListener('input', function(e){
+  // solo permite números
+  var limpio = e.target.value.replace(/[^0-9]/g, '');
+  e.target.value = limpio;
+  state.precio = limpio;
+});
+
   var err = document.getElementById('err');
   var send = document.getElementById('send');
 
@@ -398,6 +414,7 @@
     if(!state.sabor){ err.textContent = 'Ponle una nota al sabor.'; return; }
     if(!state.formato){ err.textContent = 'Ponle una nota al formato.'; return; }
     if(!state.ocasiones.length){ err.textContent = 'Marca al menos una ocasión.'; return; }
+    if(!state.precio){ err.textContent = 'Indica cuánto pagarías por una unidad.'; return; }
 
     setLoading(true);
     var payload = {
@@ -408,6 +425,7 @@
       notaFormato: state.formato,
       ocasiones: state.ocasiones.join(', '),
       otro: state.otro
+      precio: state.precio
     };
 
     if (!ENDPOINT){
@@ -430,7 +448,7 @@
   send.addEventListener('click', submit);
 
   function resetForm(){
-    state = { genero:"", edad:"", pizza:"", sabor:"", formato:"", ocasiones:[], otro:"" };
+    state = { genero:"", edad:"", pizza:"", sabor:"", formato:"", ocasiones:[], otro:"", precio:"" };
     document.querySelectorAll('.pills button, .rating button').forEach(function(b){ b.classList.remove('on'); });
     document.getElementById('pizza').value = '';
     document.getElementById('otroTxt').value = '';
@@ -440,6 +458,7 @@
     document.getElementById('done').classList.remove('show');
     document.getElementById('form').style.display = '';
     window.scrollTo({top:0, behavior:'smooth'});
+    document.getElementById('precio').value = '';
   }
   document.getElementById('again').addEventListener('click', resetForm);
 </script>
